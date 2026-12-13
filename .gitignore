@@ -1,5 +1,5 @@
-# 浏览器截图脚本的临时配置
-tools/.edge-profile/
+﻿# 浏览器截图脚本的临时配置
+tools/.edge-profile*/
 
 # 系统与编辑器
 .DS_Store
