@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工心陪练 · 工程心理学考前助教</title>
+<meta name="description" content="北京师范大学《工程心理学》W1–W10 考前复习智能体：概念澄清、机制讲解、出题批改，每条回答都标课件页码出处。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230D2B5C'/><circle cx='50' cy='50' r='24' fill='none' stroke='%23C8A44A' stroke-width='9'/><circle cx='50' cy='50' r='8' fill='%23C8A44A'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#log">跳到对话内容</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <h1>工心陪练</h1>
+      <p>工程心理学 W1–W10 · 考前复习助教「阿工」</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="quota" id="quota" title="本项目今天还能调用几次">额度 —</span>
+    <button class="btn ghost" id="btn-new" type="button" title="清空本轮对话，重新开始">新对话</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- 侧栏：按周复习（减少记忆负担：不用记住 W1–W10 讲过什么） -->
+  <aside class="side" aria-label="按周复习">
+    <section class="side-block">
+      <h2>按周复习</h2>
+      <p class="side-note">点一周，问题会填进输入框，可以改。</p>
+      <div class="weeks" id="weeks"></div>
+    </section>
+
+    <section class="side-block">
+      <h2>我的进度</h2>
+      <ul class="stats">
+        <li><b id="st-weeks">0</b><span>/ 10 周问过</span></li>
+        <li><b id="st-asks">0</b><span>次提问</span></li>
+        <li><b id="st-tests">0</b><span>次自测</span></li>
+      </ul>
+      <p class="side-note">只存在这台电脑的浏览器里，不上传。</p>
+    </section>
+
+    <section class="side-block">
+      <h2>三条规矩</h2>
+      <ol class="rules">
+        <li>只讲课件里有的；没有就说没有。</li>
+        <li>每条回答都标周次 + 课件页码。</li>
+        <li>不代写作业、不猜考题、不做诊断。</li>
+      </ol>
+    </section>
+  </aside>
+
+  <main class="main">
+    <div class="notice" role="note">
+      <b>先看这条：</b>对话会记录在课程服务器上用于作业评估，<b>请不要输入姓名、学号等个人信息</b>。回答由 AI 生成，可能出错，重要结论请对照课件核对。
+    </div>
+
+    <div class="log" id="log" role="log" aria-live="polite" aria-label="对话记录"></div>
+
+    <form class="composer" id="form" autocomplete="off">
+      <div class="chips" id="chips" aria-label="示例问题"></div>
+      <div class="input-row">
+        <label class="sr-only" for="q">输入问题</label>
+        <textarea id="q" rows="1" maxlength="8000" placeholder="问一个工程心理学的问题，例如：为什么说负荷不是任务的属性？（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button class="btn send" id="send" type="submit">发送</button>
+      </div>
+      <div class="hint">
+        <span>Enter 发送 · Shift+Enter 换行</span>
+        <span id="prompt-chars">提示词 — 字</span>
+        <span>出处以「W10 课件 p.11」形式标注</span>
+      </div>
+    </form>
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/persona.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/skill.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

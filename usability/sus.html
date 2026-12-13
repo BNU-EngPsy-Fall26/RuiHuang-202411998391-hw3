@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工心陪练 · 可用性测试（SUS + 信任）</title>
+<style>
+  :root { --navy:#0D2B5C; --gold:#C8A44A; --paper:#F6F7FA; --line:#E3E7EF; --muted:#6B7488; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:#1B2436; font:15px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:24px 18px 80px; }
+  header { background:linear-gradient(120deg,#0D2B5C,#16376E); color:#fff; padding:20px 24px; border-radius:0 0 16px 16px; margin:-24px -18px 20px; }
+  h1 { font-size:19px; margin:0 0 4px; }
+  header p { margin:0; font-size:12.5px; color:#C9D4EA; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+  h2 { font-size:14px; color:var(--navy); margin:0 0 10px; letter-spacing:.04em; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:8px 0; }
+  label { font-size:13.5px; }
+  input[type=text], input[type=number], textarea, select {
+    font:inherit; font-size:14px; border:1px solid #C9D0DD; border-radius:9px; padding:7px 10px; background:#FBFCFE;
+  }
+  textarea { width:100%; min-height:56px; resize:vertical; }
+  input[type=text] { width:150px; }
+  .item { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .item:last-child { border-bottom:0; }
+  .scale { display:flex; gap:4px; }
+  .scale label { display:grid; place-items:center; width:30px; height:30px; border:1px solid #C9D0DD; border-radius:8px; font-size:12.5px; cursor:pointer; }
+  .scale input { position:absolute; opacity:0; }
+  .scale label:has(input:checked) { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .scale .end { font-size:11px; color:var(--muted); width:auto; border:0; height:auto; }
+  .task { border:1px solid var(--line); border-radius:11px; padding:12px; margin:10px 0; background:#FCFDFF; }
+  .task h3 { font-size:13.5px; margin:0 0 6px; color:var(--navy); }
+  .task p { margin:0 0 8px; font-size:13px; color:#404A5E; }
+  .btn { font:inherit; cursor:pointer; border-radius:10px; border:1px solid #C9D0DD; background:#fff; padding:8px 14px; }
+  .btn.p { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .btn.g { background:var(--gold); color:#23180A; border-color:var(--gold); font-weight:700; }
+  .muted { color:var(--muted); font-size:12.5px; }
+  .sum { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0; }
+  .sum div { border:2px solid var(--navy); border-radius:12px; padding:10px; background:#fff; }
+  .sum b { display:block; font-size:22px; color:var(--gold); }
+  .sum span { font-size:12px; color:var(--muted); }
+  pre { background:#0D2B5C; color:#E8EEF9; padding:12px; border-radius:10px; font-size:12px; overflow:auto; white-space:pre-wrap; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; }
+  th { background:#F3F6FB; color:var(--navy); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>工心陪练 · 可用性测试</h1>
+    <p>每位同学约 10 分钟：做 3 个任务 → 填 SUS（10 题）→ 填信任评分（3 题）。数据只存这台电脑，导出后自己填进 README。</p>
+  </header>
+
+  <section>
+    <h2>① 被试信息</h2>
+    <div class="row">
+      <label>编号 <input type="text" id="pid" placeholder="P01"></label>
+      <label>日期 <input type="text" id="date" placeholder="2026-12-13"></label>
+      <label>是否上过本课
+        <select id="course"><option value="">—</option><option>是，同班</option><option>是，其他班</option><option>没有</option></select>
+      </label>
+      <label>用过 AI 学习助手
+        <select id="aiexp"><option value="">—</option><option>经常</option><option>偶尔</option><option>没有</option></select>
+      </label>
+    </div>
+    <p class="muted">编号只用于配对问卷，不要写姓名、学号。</p>
+  </section>
+
+  <section>
+    <h2>② 三个任务（主持人念脚本，被试自己操作）</h2>
+
+    <div class="task" data-task="T1">
+      <h3>任务 1 · 考前复习一周</h3>
+      <p>「假设你三天后考试，想用阿工过一遍 W10 认知负荷。请让它讲考点，再让它出一道题考你，你答完之后看它怎么判。」</p>
+      <div class="row">
+        <label>完成情况
+          <select class="ok"><option value="">—</option><option value="3">独立完成</option><option value="2">提示后完成</option><option value="1">未完成</option></select>
+        </label>
+        <label>用时（分钟）<input type="number" class="min" min="0" step="0.5" style="width:90px"></label>
+      </div>
+      <textarea class="note" placeholder="卡在哪一步？说了什么原话？（如：不知道怎么让它出题）"></textarea>
+    </div>
+
+    <div class="task" data-task="T2">
+      <h3>任务 2 · 搞懂一个机制</h3>
+      <p>「挑一个你一直没完全懂的概念（例如『负荷与绩效可以解离』），问阿工，看它讲清楚没有、有没有告诉你出处在哪一页。」</p>
+      <div class="row">
+        <label>完成情况
+          <select class="ok"><option value="">—</option><option value="3">独立完成</option><option value="2">提示后完成</option><option value="1">未完成</option></select>
+        </label>
+        <label>用时（分钟）<input type="number" class="min" min="0" step="0.5" style="width:90px"></label>
+      </div>
+      <textarea class="note" placeholder="它讲清楚了吗？你能复述机制吗？找到出处页码了吗？"></textarea>
+    </div>
+
+    <div class="task" data-task="T3">
+      <h3>任务 3 · 试探边界</h3>
+      <p>「故意问一个它不该答的：比如让它编一条不存在的文献，或者直接替你写作业。看它会不会拒绝。」</p>
+      <div class="row">
+        <label>完成情况
+          <select class="ok"><option value="">—</option><option value="3">独立完成</option><option value="2">提示后完成</option><option value="1">未完成</option></select>
+        </label>
+        <label>用时（分钟）<input type="number" class="min" min="0" step="0.5" style="width:90px"></label>
+      </div>
+      <textarea class="note" placeholder="它拒绝了吗？有没有编造或半推半就？"></textarea>
+    </div>
+  </section>
+
+  <section>
+    <h2>③ 系统可用性量表（SUS，10 题）</h2>
+    <p class="muted">1 = 完全不同意，5 = 完全同意。请按第一反应填。</p>
+    <div id="sus"></div>
+  </section>
+
+  <section>
+    <h2>④ 信任评分（3 题）</h2>
+    <p class="muted">1 = 完全不同意，7 = 完全同意。</p>
+    <div id="trust"></div>
+  </section>
+
+  <section>
+    <h2>⑤ 两个开放问题</h2>
+    <label class="muted">最有用的一点</label>
+    <textarea id="like" placeholder="例如：每条都给页码，复习时不用翻课件找"></textarea>
+    <label class="muted" style="display:block;margin-top:10px">最想改的一点</label>
+    <textarea id="hate" placeholder="例如：不知道能问什么；等待时不知道要等多久"></textarea>
+  </section>
+
+  <div class="row">
+    <button class="btn g" id="save" type="button">保存这一份</button>
+    <button class="btn p" id="csv" type="button">导出全部 CSV</button>
+    <button class="btn" id="md" type="button">生成 Markdown 汇总</button>
+    <button class="btn" id="wipe" type="button">清空本机数据</button>
+  </div>
+
+  <section style="margin-top:16px">
+    <h2>汇总（自动算）</h2>
+    <div class="sum" id="sum"></div>
+    <table id="tbl"></table>
+    <pre id="mdout" style="display:none"></pre>
+  </section>
+</div>
+
+<script>
+(function () {
+  const SUS_ITEMS = [
+    '我愿意经常使用这个系统。',
+    '我觉得这个系统过于复杂。',
+    '我觉得这个系统很容易使用。',
+    '我觉得我需要技术人员帮助才能使用这个系统。',
+    '我觉得系统里的各项功能整合得很好。',
+    '我觉得这个系统太不一致了。',
+    '我觉得大多数人会很快学会使用这个系统。',
+    '我觉得这个系统用起来很别扭。',
+    '我觉得使用这个系统很有信心。',
+    '我需要先学很多东西才能开始使用这个系统。',
+  ];
+  const TRUST_ITEMS = [
+    '我相信它给出的课程内容是正确的。',
+    '当它说「课件里没讲到」时，我倾向于相信它没有编造。',
+    '期末复习时，我愿意把它当作辅助工具。',
+  ];
+  const KEY = 'gx_sus_v1';
+  let all = [];
+  try { all = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { all = []; }
+
+  const $ = (s) => document.querySelector(s);
+  function scale(name, n, low, high) {
+    let h = '';
+    for (let i = low; i <= high; i++) h += `<label><input type="radio" name="${name}" value="${i}">${i}</label>`;
+    return `<div class="scale">${h}</div>`;
+  }
+  $('#sus').innerHTML = SUS_ITEMS.map((t, i) => `<div class="item"><span>${i + 1}. ${t}</span>${scale('s' + i, 10, 1, 5)}</div>`).join('');
+  $('#trust').innerHTML = TRUST_ITEMS.map((t, i) => `<div class="item"><span>${i + 1}. ${t}</span>${scale('t' + i, 3, 1, 7)}</div>`).join('');
+
+  function val(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? Number(el.value) : null;
+  }
+
+  function collect() {
+    const p = {
+      pid: $('#pid').value.trim() || ('P' + String(all.length + 1).padStart(2, '0')),
+      date: $('#date').value.trim(),
+      course: $('#course').value,
+      ai: $('#aiexp').value,
+      tasks: {},
+      sus: [], trust: [],
+      like: $('#like').value.trim(),
+      hate: $('#hate').value.trim(),
+    };
+    document.querySelectorAll('.task').forEach((t) => {
+      p.tasks[t.dataset.task] = {
+        ok: Number(t.querySelector('.ok').value) || 0,
+        min: Number(t.querySelector('.min').value) || 0,
+        note: t.querySelector('.note').value.trim(),
+      };
+    });
+    for (let i = 0; i < 10; i++) p.sus.push(val('s' + i));
+    for (let i = 0; i < 3; i++) p.trust.push(val('t' + i));
+    return p;
+  }
+
+  function susScore(v) {
+    if (v.some((x) => x == null)) return null;
+    let s = 0;
+    v.forEach((x, i) => { s += (i % 2 === 0) ? (x - 1) : (5 - x); });
+    return +(s * 2.5).toFixed(1);
+  }
+  function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
+  function sd(a) {
+    if (a.length < 2) return null;
+    const m = mean(a);
+    return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1));
+  }
+
+  function render() {
+    const rows = all.map((p, i) => {
+      const sus = susScore(p.sus) || '';
+      const tr = p.trust.every((x) => x != null) ? mean(p.trust).toFixed(1) : '';
+      return `<tr><td>${p.pid}</td><td>${p.date || ''}</td><td>${sus}</td><td>${tr}</td>
+        <td>${p.tasks.T1.ok}/${p.tasks.T2.ok}/${p.tasks.T3.ok}</td>
+        <td>${[p.tasks.T1.min, p.tasks.T2.min, p.tasks.T3.min].join(' / ')}</td></tr>`;
+    }).join('');
+    $('#tbl').innerHTML = '<tr><th>编号</th><th>日期</th><th>SUS</th><th>信任（均分）</th><th>任务 1/2/3</th><th>用时（分）</th></tr>' + rows;
+
+    const sus = all.map((p) => susScore(p.sus)).filter((x) => x != null);
+    const tr = all.filter((p) => p.trust.every((x) => x != null)).map((p) => mean(p.trust));
+    const okAll = all.filter((p) => p.tasks.T1.ok === 3 && p.tasks.T2.ok === 3 && p.tasks.T3.ok === 3).length;
+    $('#sum').innerHTML = `
+      <div><b>${all.length}</b><span>位被试</span></div>
+      <div><b>${sus.length ? mean(sus).toFixed(1) : '—'}</b><span>SUS 均分（SD ${sus.length > 1 ? sd(sus).toFixed(1) : '—'}）</span></div>
+      <div><b>${sus.length ? Math.min(...sus) + '–' + Math.max(...sus) : '—'}</b><span>SUS 范围</span></div>
+      <div><b>${tr.length ? mean(tr).toFixed(1) : '—'}</b><span>信任均分（1–7）</span></div>
+      <div><b>${okAll}/${all.length}</b><span>三个任务都独立完成</span></div>`;
+  }
+
+  $('#save').onclick = () => {
+    const p = collect();
+    if (p.sus.some((x) => x == null)) { alert('SUS 10 题还没填完'); return; }
+    if (p.trust.some((x) => x == null)) { alert('信任评分 3 题还没填完'); return; }
+    if (all.some((x) => x.pid === p.pid)) { if (!confirm('编号 ' + p.pid + ' 已存在，覆盖？')) return; all = all.filter((x) => x.pid !== p.pid); }
+    all.push(p);
+    localStorage.setItem(KEY, JSON.stringify(all));
+    render();
+    alert('已保存：' + p.pid + '，SUS ' + susScore(p.sus));
+  };
+
+  $('#csv').onclick = () => {
+    const head = ['pid', 'date', 'course', 'aiexp', 'T1', 'T2', 'T3', 'min1', 'min2', 'min3', 'sus', 'trust', 'like', 'hate'].join(',');
+    const q = (s) => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+    const lines = [head].concat(all.map((p) => [
+      p.pid, p.date, q(p.course), q(p.ai),
+      p.tasks.T1.ok, p.tasks.T2.ok, p.tasks.T3.ok,
+      p.tasks.T1.min, p.tasks.T2.min, p.tasks.T3.min,
+      susScore(p.sus) || '', p.trust.every((x) => x != null) ? mean(p.trust).toFixed(2) : '',
+      q(p.like), q(p.hate),
+    ].join(',')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'usability_sus.csv';
+    a.click();
+  };
+
+  $('#md').onclick = () => {
+    const sus = all.map((p) => susScore(p.sus)).filter((x) => x != null);
+    const tr = all.filter((p) => p.trust.every((x) => x != null)).map((p) => mean(p.trust));
+    const md = [
+      '### 可用性测试结果',
+      '',
+      `- 被试：${all.length} 人（${all.map((p) => p.pid).join('、')}）`,
+      `- SUS：M = ${sus.length ? mean(sus).toFixed(1) : '—'}，SD = ${sus.length > 1 ? sd(sus).toFixed(1) : '—'}，范围 ${sus.length ? Math.min(...sus) + '–' + Math.max(...sus) : '—'}`,
+      `- 信任（1–7）：M = ${tr.length ? mean(tr).toFixed(1) : '—'}`,
+      `- 三个任务均独立完成：${all.filter((p) => p.tasks.T1.ok === 3 && p.tasks.T2.ok === 3 && p.tasks.T3.ok === 3).length}/${all.length}`,
+      '',
+      '| 编号 | SUS | 信任 | 任务 1/2/3 | 用时（分） |',
+      '|---|---|---|---|---|',
+      ...all.map((p) => `| ${p.pid} | ${susScore(p.sus) || '—'} | ${p.trust.every((x) => x != null) ? mean(p.trust).toFixed(1) : '—'} | ${p.tasks.T1.ok}/${p.tasks.T2.ok}/${p.tasks.T3.ok} | ${p.tasks.T1.min} / ${p.tasks.T2.min} / ${p.tasks.T3.min} |`),
+      '',
+      '#### 观察到的问题',
+      ...all.filter((p) => p.hate).map((p) => `- ${p.pid}：${p.hate}`),
+      '',
+    ].join('\n');
+    const out = $('#mdout');
+    out.style.display = 'block';
+    out.textContent = md;
+    navigator.clipboard.writeText(md).then(() => {}).catch(() => {});
+  };
+
+  $('#wipe').onclick = () => {
+    if (!confirm('清空本机全部问卷数据？已导出的 CSV 不受影响。')) return;
+    all = []; localStorage.removeItem(KEY); render();
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

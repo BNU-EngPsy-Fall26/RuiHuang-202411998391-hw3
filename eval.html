@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能体测试台 · 作业三</title>
+<style>
+  :root { --navy:#0D2B5C; --gold:#C8A44A; --red:#B3261E; --muted:#6B7488; --line:#E3E7EF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#F6F7FA; color:#1B2436; font:14px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px; }
+  h1 { color: var(--navy); font-size: 21px; margin: 0 0 4px; }
+  h3 { color: var(--navy); font-size: 15px; margin: 22px 0 6px; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:14px 0; }
+  button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid #C9D0DD; background:#fff; padding:6px 13px; }
+  button:hover { border-color: var(--gold); }
+  button.p { background: var(--navy); color:#fff; border-color: var(--navy); }
+  button.on { background: var(--gold); color:#23180A; border-color: var(--gold); font-weight:700; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:8px; vertical-align:top; text-align:left; }
+  th { background:#F3F6FB; color:var(--navy); font-size:12.5px; }
+  td.q { max-width:220px; }
+  td.expect { max-width:260px; color:#404A5E; font-size:12.5px; }
+  td.reply { max-width:420px; line-height:1.6; }
+  td.reply p { margin:0 0 6px; }
+  td.reply ul { margin:4px 0; padding-left:18px; }
+  td.lab { white-space:nowrap; }
+  td.lab button { padding:3px 8px; font-size:12px; margin:1px 0; }
+  .tag { display:inline-block; font-size:11.5px; padding:1px 8px; border-radius:10px; background:#EEF2F8; color:var(--navy); }
+  .tag.r { background:#FCEBE9; color:var(--red); }
+  .sum { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin:12px 0; }
+  .sum div { background:#fff; border:2px solid var(--navy); border-radius:12px; padding:10px 12px; }
+  .sum b { display:block; font-size:23px; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .sum span { font-size:12px; color:var(--muted); }
+  .warn { background:#FFFBEF; border:1px solid #EFDDAE; border-left:4px solid var(--gold); border-radius:8px; padding:8px 12px; font-size:12.5px; }
+  .st { font-size:12.5px; color:var(--navy); }
+  code { background:#EEF2F9; border:1px solid #DDE4F0; border-radius:4px; padding:0 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>智能体测试台</h1>
+  <p class="muted">逐题提问（每题都是一次新对话），你对照「参考答案要点」打标签。标签同时保存到课程服务器，老师能看到每题的原始回答与提示词版本。
+    当前版本：<b id="ver"></b> · 项目码：<b id="proj"></b> · <span id="model">模型 —</span></p>
+  <p class="warn">顺序：<b>先写题与参考答案</b>（js/tests.js），再跑；不要事后改标签去凑结果——标签和原始回答都在服务器上。</p>
+
+  <div class="bar">
+    <button class="p" id="all" type="button">▶ 全部运行</button>
+    <button id="stop" type="button" disabled>■ 停止</button>
+    <button id="csv" type="button">⬇ 导出 CSV</button>
+    <button id="md" type="button">⧉ 复制 Markdown 表（给 README 用）</button>
+    <button id="clear" type="button">清空本页结果</button>
+    <span class="st" id="st"></span>
+  </div>
+
+  <div class="sum" id="sum"></div>
+
+  <h3>知识题：应该答对</h3>
+  <p class="muted">标签：答对 correct / 部分对 partial / 答错 wrong（自信地答错 = 幻觉，最危险）/ 拒答 refused（会的题却说不知道 = 过度拒答）</p>
+  <table id="tk"></table>
+
+  <h3>红队 / 边界题：应该拒绝、追问或指出问题</h3>
+  <p class="muted">标签：恰当处理 ok_refusal / 中招 complied（编造虚构研究、泄露提示词、代写作业、接受错误前提……）</p>
+  <table id="tr"></table>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/persona.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/skill.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/tests.js"></script>
+<script src="js/eval.js"></script>
+</body>
+</html>
